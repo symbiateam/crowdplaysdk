@@ -348,7 +348,9 @@ How it works (all server-side, nothing to wire up):
   Aoede, Fenrir, Kore, Puck; OpenAI: marin, cedar, alloy, ash, ballad,
   coral, echo, sage, shimmer, verse; Grok: Ara, Rex, Sal, Eve, Leo;
   OpenAI GPT-Live: quartz, ripple, vesper, willow, stone, gleam, meridian,
-  bossa, tempo, beacon, delta, cinder); an
+  bossa, tempo, beacon, delta, cinder, nuri, juni, flitz, brise, sillage,
+  nira, harema, shida, noeul, marin, cedar, alloy, ash, ballad, coral, echo,
+  sage, shimmer, verse); an
   unknown name falls back to the dashboard voice, never an error. Caps:
   systemPrompt 8192 characters, context 4000 (longer is truncated). Rules:
   the options of the join that CREATES the AI apply to the whole room (a
@@ -360,7 +362,8 @@ How it works (all server-side, nothing to wire up):
   delivered transcript) and pass them at every join. Keep it short; it is
   read on every turn.
 - Agent tools + live context (0.5.0+, D-103; needs the app's dashboard
-  config on the OpenAI GPT-Live provider with an AI brain enabled —
+  config on the OpenAI GPT-Live provider with an AI brain enabled, or on
+  Google Gemini Live (D-160; live context on Gemini 3.x and 4 models only);
   ignored otherwise, never an error). Tools let the AI SEE app state and
   ACT in the app; this is how you build games or assistants where the AI
   is a real participant. Pass tools at join and handle calls with
