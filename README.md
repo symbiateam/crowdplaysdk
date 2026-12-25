@@ -156,7 +156,19 @@ CrowdPlayVoiceView(engine: engine)
 Restyle it with `CrowdPlayVoiceStyle`, wrap your own artwork using
 `.voiceReactive(monitor)`, or drive any visual you like from
 `CrowdPlayVoiceMonitor`. Show live subtitles from `engine.latestCaption`,
-and identify the AI participant with `participant.isVoiceAgent`.
+and identify the AI participant by its identity, which works in every version:
+
+```swift
+let isAI = participant.identity?.stringValue.hasPrefix("agent-") == true
+```
+
+> **Known issue in 0.3.3 to 0.6.0:** `participant.isVoiceAgent` and
+> `engine.voiceActivity()` can crash with "unrecognized selector" as soon as
+> anyone else, a person or the AI, is in the call. It happens in apps that use
+> none of the SDK's voice visuals (`CrowdPlayVoiceView`,
+> `CrowdPlayVoiceMonitor`, `.voiceReactive`). Use the check above instead of
+> `isVoiceAgent`, and read levels from `CrowdPlayVoiceMonitor` instead of
+> `voiceActivity()`.
 
 You can also override the voice, personality and context for a single call,
 which is how you give the AI memory of a particular user:

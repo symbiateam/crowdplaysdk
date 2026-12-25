@@ -410,7 +410,13 @@ The AI conversation screen, the approved standard layout:
 What the app builds, the AI's on-screen presence:
 - The AI publishes AUDIO ONLY. Never render it as a camera tile, an
   empty box, or a static image; never count it as a generic user in
-  participant counts. Detect it with `participant.isVoiceAgent`.
+  participant counts. Detect it by identity, which works in every version:
+  `participant.identity?.stringValue.hasPrefix("agent-") == true`.
+  Do NOT use `participant.isVoiceAgent` or `engine.voiceActivity()` on
+  0.3.3 to 0.6.0: they can crash with "unrecognized selector" as soon as
+  anyone else, a person or the AI, is in the call, unless the app also uses
+  one of the voice visuals below. A person whose name starts with lowercase
+  "agent" also matches this check, so do not let people choose such a name.
 - The visual is a MENU, zero-effort to fully custom (0.3.4+ for 2-5):
   1. Orb (default): `CrowdPlayVoiceView(engine: engine)`, breathes
      idle, rings with the user's voice, pulses with the AI's. Style via
@@ -559,8 +565,8 @@ Roster: `engine.room.localParticipant` and `engine.room.remoteParticipants`
 (keyed by identity). Each `Participant` has `identity?.stringValue`
 (unique per join, `<name>-<8hex>`), `name` (the display name passed to
 join), `joinedAt: Date?` (join order), `isSpeaking`, `audioLevel`. Skip
-`participant.isVoiceAgent` in people counts. Two people may type the same
-display name; identities stay distinct.
+the AI in people counts: its identity starts with `agent-`. Two people may
+type the same display name; identities stay distinct.
 
 ## Checking sessions (no AWS, no SDK, plain HTTPS)
 
