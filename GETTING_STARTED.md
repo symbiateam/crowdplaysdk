@@ -81,6 +81,10 @@ consent screen, join with any room code, and talk for about a minute. For a
 two-person test, install on a second iPhone the same way and join with the
 same room code.
 
+Type any name you like, in any alphabet. The recording is stored under its
+plain letters and digits, so "José" shows up as `Jos`, and a name without any
+shows up as `user` plus four characters (SDK 0.6.1 and newer).
+
 Tap **Leave** and keep the app open until uploading finishes. Then sign in
 at **https://dashboard.crowdplay.ai**: your session appears with its
 recording, and your checklist turns green. That is the end-to-end proof.
@@ -98,6 +102,15 @@ recording, and your checklist turns green. That is the end-to-end proof.
   Xcode's debugger adds enough overhead to stutter the first few seconds.
 
 ## When something goes wrong
+
+- **The app crashes as soon as someone else or the AI joins:** update to SDK
+  0.6.1 or newer. Older versions can crash when the app uses `isVoiceAgent` or
+  `voiceActivity()`.
+- **The call screen opens although you tapped Leave while it was joining:** the
+  app must open it only when `engine.phase` is `.connected`.
+- **A name with accents or another alphabet never appeared on the dashboard:**
+  update to SDK 0.6.1 or newer and open the app once on that phone. The
+  recordings still on it upload by themselves.
 
 Paste the full error into your AI assistant; fixing build errors is its
 job. Ask it to run `await CrowdPlay.doctor()`, which checks the whole setup
