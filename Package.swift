@@ -22,8 +22,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "CrowdPlaySDKCore",
-            url: "https://github.com/symbiateam/crowdplaysdk/releases/download/0.6.0/CrowdPlaySDKCore.xcframework.zip",
-            checksum: "fea734dbb22a4d19d175c72e854019a1bf8a7c18fc4b29b8bae8fa8236e42f6c"
+            url: "https://github.com/symbiateam/crowdplaysdk/releases/download/0.6.1/CrowdPlaySDKCore.xcframework.zip",
+            checksum: "a234b4a062b5f87b14889e332046cadaf8b0b6ede5094506b70465d6f4d414d4"
         ),
         .target(
             name: "CrowdPlaySDK",

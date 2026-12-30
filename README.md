@@ -109,9 +109,13 @@ func application(_: UIApplication,
 CrowdPlayConsentView { consent in
     Task {
         await engine.join(displayName: name, roomCode: room, consent: consent)
+        if engine.phase == .connected { /* open the call screen */ }
     }
 }
 ```
+
+Check for `.connected`, not for "no error": when the user leaves while the
+call is still joining, `join` ends in `.idle` and not in `.failed` (0.6.1+).
 
 `CallEngine` is an `ObservableObject`; one per app is typical:
 
@@ -168,7 +172,8 @@ let isAI = participant.identity?.stringValue.hasPrefix("agent-") == true
 > none of the SDK's voice visuals (`CrowdPlayVoiceView`,
 > `CrowdPlayVoiceMonitor`, `.voiceReactive`). Use the check above instead of
 > `isVoiceAgent`, and read levels from `CrowdPlayVoiceMonitor` instead of
-> `voiceActivity()`.
+> `voiceActivity()`. **Fixed in 0.6.1**, where both are safe in every app. The
+> check above stays correct in every version.
 
 You can also override the voice, personality and context for a single call,
 which is how you give the AI memory of a particular user:
@@ -253,6 +258,12 @@ download endpoint for builders: `GET /sessions/<sessionId>/files` answers
   happens, if you want to ask the user to free up space.
   `doctor()` also reports free disk against `requiredFreeDiskBytes`
   (8 GiB by default).
+- **Names can use any letters.** Files are stored under the plain A-Z, a-z
+  and 0-9 part of the name: other letters are removed ("José" is `Jos`), and a
+  name with none left becomes `user` plus four characters (0.6.1+). Up to 0.6.0
+  the recordings of people whose names have accents or other alphabets were
+  never uploaded. The ones still on the phone upload when the updated app is
+  first opened.
 - Participants should wear **wired or closed-back headphones**. A
   loudspeaker pipes the far end into the local mic and contaminates the
   track; the SDK surfaces this live via `engine.crossTalkRisk`.

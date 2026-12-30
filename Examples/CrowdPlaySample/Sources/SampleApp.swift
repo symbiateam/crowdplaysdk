@@ -34,6 +34,8 @@ struct RootView: View {
     @State private var doctorReport = ""
 
     var body: some View {
+        // The call screen only for .connected: leaving while the call is still
+        // joining ends in .idle, not in .failed (0.6.1+).
         switch engine.phase {
         case .connected:
             InCallView(engine: engine)

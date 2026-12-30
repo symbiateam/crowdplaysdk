@@ -173,6 +173,10 @@ the app and post-call uploads stall until next launch.
         Task { await engine.join(displayName: name, roomCode: code, consent: consent) }
     }
 
+    // After `await engine.join(...)`, open the call screen only if
+    // engine.phase == .connected. Checking for "not .failed" is not enough:
+    // when the user leaves while connecting, the phase is .idle (0.6.1+).
+
     // OR custom consent UI: MUST display CrowdPlayConsent.text verbatim AND
     // link to the full terms PDF (CrowdPlayConsent.consumerTermsURL), then:
     let consent = ConsentRecord(givenAt: Date())
@@ -415,7 +419,8 @@ What the app builds, the AI's on-screen presence:
   Do NOT use `participant.isVoiceAgent` or `engine.voiceActivity()` on
   0.3.3 to 0.6.0: they can crash with "unrecognized selector" as soon as
   anyone else, a person or the AI, is in the call, unless the app also uses
-  one of the voice visuals below. A person whose name starts with lowercase
+  one of the voice visuals below. Both are safe from 0.6.1; the identity
+  check stays correct in every version. A person whose name starts with lowercase
   "agent" also matches this check, so do not let people choose such a name.
 - The visual is a MENU, zero-effort to fully custom (0.3.4+ for 2-5):
   1. Orb (default): `CrowdPlayVoiceView(engine: engine)`, breathes
@@ -605,6 +610,12 @@ during the session (`engine.latestCaption` for voice-AI transcripts,
 - Keep the screen awake in sessions: view.onAppear
   { UIApplication.shared.isIdleTimerDisabled = true } (and false on leave).
   There is no CallKit integration; a locked phone suspends capture.
+- Pass the display name as the person typed it, in any alphabet (0.6.1+).
+  Its S3 folder is the A-Z, a-z, 0-9 part, other letters removed ("José" ->
+  `Jos`), or `user` plus four characters when nothing is left; a second person
+  with the same folder name in a call gets four more characters. Up to 0.6.0
+  names with accents or other alphabets were never uploaded. Recordings still
+  on the phone upload when the updated app is first opened.
 - Participants should wear wired or closed-back headphones. Loudspeaker
   playback leaks the far end into the local mic (crossTalkRisk warns live).
 - Interruptions (phone call, Siri, route change, reconnect) are survived:
